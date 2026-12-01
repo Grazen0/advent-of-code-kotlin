@@ -1,0 +1,36 @@
+plugins {
+    kotlin("jvm") version "2.4.21"
+}
+
+group = "xyz.grazen"
+version = "1.0-SNAPSHOT"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+}
+
+kotlin {
+    jvmToolchain(25)
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
+val daysByYear: Map<Int, List<String>> = mapOf(
+    2026 to listOf("Day01"),
+)
+
+for ((year, days) in daysByYear) {
+    for (day in days) {
+        tasks.register<JavaExec>("run${year}${day}") {
+            group = "application"
+            classpath = sourceSets["main"].runtimeClasspath
+            mainClass.set("xyz.grazen.year${year}.${day}Kt")
+            standardInput = System.`in`
+        }
+    }
+}
