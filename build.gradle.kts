@@ -21,7 +21,10 @@ tasks.test {
 }
 
 val daysByYear: Map<Int, List<String>> = mapOf(
-    2026 to listOf("Day01"),
+    2026 to listOf(
+        "Day01P1",
+        "Day01P2",
+    ),
 )
 
 for ((year, days) in daysByYear) {
