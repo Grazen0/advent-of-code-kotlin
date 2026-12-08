@@ -36,6 +36,8 @@ val daysByYear: Map<Int, List<String>> = mapOf(
         "Day06P2",
         "Day07P1",
         "Day07P2",
+        "Day08P1",
+        "Day08P2",
     ),
 )
 
